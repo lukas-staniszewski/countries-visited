@@ -5,6 +5,33 @@ let markers = {};
 let geoJsonLayer;
 let countryLayers = {};
 
+// LocalStorage key
+const STORAGE_KEY = 'selectedCountries';
+
+// Load saved selections from localStorage
+function loadSavedSelections() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            const codes = JSON.parse(saved);
+            codes.forEach(code => selectedCountries.add(code));
+            console.log('Loaded saved selections:', codes.length);
+        }
+    } catch (err) {
+        console.error('Failed to load saved selections:', err);
+    }
+}
+
+// Save selections to localStorage
+function saveSelections() {
+    try {
+        const codes = Array.from(selectedCountries);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(codes));
+    } catch (err) {
+        console.error('Failed to save selections:', err);
+    }
+}
+
 // DOM Elements
 const searchInput = document.getElementById('search-input');
 const countryListEl = document.getElementById('country-list');
@@ -32,11 +59,19 @@ const selectedStyle = {
 
 // Initialize
 function init() {
+    loadSavedSelections();  // Load saved data first
     initMap();
     renderTable(COUNTRIES);
     loadGeoJson();
     setupEventListeners();
     updateSelectedCount();
+    
+    // Apply saved selections to map after GeoJSON loads
+    setTimeout(() => {
+        selectedCountries.forEach(code => {
+            updateMapStyle(code);
+        });
+    }, 2000);
 }
 
 // Initialize map
@@ -141,6 +176,7 @@ function toggleCountry(code) {
     updateUI(code);
     updateMapStyle(code);
     updateSelectedCount();
+    saveSelections();  // Save to localStorage
 }
 
 // Update UI for a country
@@ -217,6 +253,7 @@ function selectAll() {
         }
     });
     updateSelectedCount();
+    saveSelections();  // Save to localStorage
 }
 
 // Clear all selections
@@ -228,6 +265,7 @@ function clearAll() {
         updateMapStyle(code);
     });
     updateSelectedCount();
+    saveSelections();  // Save to localStorage
 }
 
 // Filter countries by search
