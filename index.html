@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Map Selector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>🌍 Country Selector</h1>
+                <p class="tagline">Select countries to display on map</p>
+            </div>
+            
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search countries...">
+                </div>
+                <div class="button-row">
+                    <button class="btn" id="select-all">Select All</button>
+                    <button class="btn btn-secondary" id="clear-all">Clear All</button>
+                </div>
+            </div>
+            
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-value" id="selected-count">0</span>
+                    <span class="stat-label">Countries Selected</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="percentage">0%</span>
+                    <span class="stat-label">of World</span>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="country-table">
+                    <thead>
+                        <tr>
+                            <th class="col-check"></th>
+                            <th class="col-flag">Flag</th>
+                            <th class="col-name">Country</th>
+                            <th class="col-region">Region</th>
+                        </tr>
+                    </thead>
+                    <tbody id="country-list">
+                    </tbody>
+                </table>
+            </div>
+        </aside>
+        
+        <!-- Map Container -->
+        <main class="map-wrapper">
+            <div id="map"></div>
+            <div class="map-controls">
+                <button class="map-btn" id="reset-view" title="Reset view">⟲</button>
+                <button class="map-btn" id="zoom-selected" title="Zoom to selected">🔍</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="countries-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
